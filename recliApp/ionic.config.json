@@ -1,0 +1,7 @@
+{
+  "name": "recliApp",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
