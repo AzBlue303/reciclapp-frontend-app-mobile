@@ -1,0 +1,245 @@
+/* Contenedor principal del mapa */
+.map-container {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Loading overlay */
+.loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  backdrop-filter: blur(2px);
+}
+
+.loading-spinner {
+  text-align: center;
+  color: #667eea;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #667eea;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 1rem auto;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Contenedor del mapa */
+.map {
+  flex: 1;
+  width: 100%;
+  min-height: 400px;
+  z-index: 1;
+}
+
+/* Estilos para el marcador de usuario personalizado */
+::ng-deep .user-location-marker {
+  background: transparent;
+  border: none;
+}
+
+::ng-deep .pulse {
+  width: 20px;
+  height: 20px;
+  background: #667eea;
+  border-radius: 50%;
+  position: relative;
+  animation: pulse 2s infinite;
+  box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.7);
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 10px rgba(102, 126, 234, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(102, 126, 234, 0);
+  }
+}
+
+/* Estilos para el popup del usuario */
+::ng-deep .user-popup {
+  text-align: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+::ng-deep .user-popup strong {
+  color: #667eea;
+  font-size: 1rem;
+}
+
+/* ================================ */
+/* ESTILOS PARA PUNTOS HARDCODEADOS */
+/* ================================ */
+
+/* Estilos para marcadores negros */
+::ng-deep .black-marker {
+  background: transparent;
+  border: none;
+}
+
+::ng-deep .black-marker-content {
+  cursor: pointer;
+  transition: all 0.2s ease;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+::ng-deep .black-marker:hover .black-marker-content {
+  transform: rotate(-45deg) scale(1.1);
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
+}
+
+/* Estilos para tooltips personalizados */
+::ng-deep .leaflet-tooltip.custom-tooltip {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+::ng-deep .leaflet-tooltip.custom-tooltip:before {
+  display: none !important;
+}
+
+::ng-deep .point-tooltip {
+  animation: fadeInTooltip 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+@keyframes fadeInTooltip {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Estilos para popups de puntos */
+::ng-deep .point-popup {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.5;
+  max-width: 250px;
+}
+
+::ng-deep .point-popup h3 {
+  margin: 0 0 10px 0;
+  color: #333;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+::ng-deep .leaflet-popup-content-wrapper {
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+::ng-deep .leaflet-popup-tip {
+  background: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Estados de los puntos - Colores de estado */
+.status-vacio {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: white;
+}
+
+.status-medio-lleno {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: white;
+}
+
+.status-lleno {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+}
+
+.status-desconocido {
+  background: linear-gradient(135deg, #6b7280, #4b5563);
+  color: white;
+}
+
+/* Efectos de hover para los marcadores */
+::ng-deep .black-marker-content:hover {
+  animation: markerBounce 0.6s ease;
+}
+
+@keyframes markerBounce {
+  0%, 100% {
+    transform: rotate(-45deg) scale(1);
+  }
+  50% {
+    transform: rotate(-45deg) scale(1.15);
+  }
+}
+
+/* Animaciones adicionales para mejorar la UX */
+::ng-deep .leaflet-marker-icon {
+  transition: all 0.2s ease;
+}
+
+::ng-deep .leaflet-marker-icon:hover {
+  z-index: 1000 !important;
+}
+
+/* Estilos para los controles del mapa */
+::ng-deep .leaflet-control-zoom {
+  border: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+::ng-deep .leaflet-control-zoom a {
+  background: rgba(255, 255, 255, 0.95);
+  border: none;
+  color: #667eea;
+  font-weight: bold;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(10px);
+}
+
+::ng-deep .leaflet-control-zoom a:hover {
+  background: #667eea;
+  color: white;
+  transform: scale(1.05);
+}
+
+/* Mejoras en el estilo general del mapa */
+::ng-deep .leaflet-container {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+::ng-deep .leaflet-popup-content {
+  margin: 12px 16px;
+}
