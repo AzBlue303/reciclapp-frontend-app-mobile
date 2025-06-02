@@ -1,0 +1,37 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Árboles</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- Tarjeta única -->
+  <ion-card>
+    <!-- Contenido si está desbloqueado -->
+    <div *ngIf="tree.unlocked; else lockedCardContent">
+      <img [src]="tree.image" style="width: 100%; border-radius: 8px;" />
+      <ion-card-content>
+        <p><strong>Nombre:</strong> {{ tree.name }}</p>
+        <p><strong>Descripción:</strong> {{ tree.description }}</p>
+        <p><strong>Ubicación:</strong> {{ tree.location }}</p>
+      </ion-card-content>
+    </div>
+
+    <!-- Contenido si está bloqueado -->
+    <ng-template #lockedCardContent>
+      <div class="locked-card-content ion-text-center">
+        <ion-icon name="lock-closed" color="medium" size="large"></ion-icon>
+        <ion-card-content>
+          <p><strong>Nombre:</strong> {{ tree.name }}</p>
+          <p><strong>Precio:</strong> ${{ tree.price }}</p>
+          <ion-button expand="block" color="success" (click)="buyTree()">Comprar</ion-button>
+        </ion-card-content>
+      </div>
+    </ng-template>
+  </ion-card>
+
+  <!-- Botón Cerrar siempre visible -->
+  <ion-button expand="block" (click)="closeModal()" color="light">Volver</ion-button>
+
+</ion-content>

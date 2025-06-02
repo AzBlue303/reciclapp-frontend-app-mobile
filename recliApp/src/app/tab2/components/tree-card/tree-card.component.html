@@ -1,0 +1,23 @@
+<!-- Card de árbol DESBLOQUEADO -->
+<ion-card *ngIf="tree.unlocked" (click)="onClick()" color="light">
+  <img [src]="tree.image" [alt]="tree.name" />
+
+  <ion-card-header>
+    <ion-card-title>{{ tree.name }}</ion-card-title>
+  </ion-card-header>
+</ion-card>
+
+<!-- Card de árbol BLOQUEADO -->
+<ion-card *ngIf="!tree.unlocked" (click)="onClick()" color="medium" class="locked-card">
+  <div class="lock-icon-container">
+    <ion-icon name="lock-closed-outline"></ion-icon>
+  </div>
+
+  <ion-card-header>
+    <ion-card-title>{{ tree.name }}</ion-card-title>
+  </ion-card-header>
+
+  <ion-card-content>
+    <p>Precio: ${{ tree.price }}</p>
+  </ion-card-content>
+</ion-card>

@@ -1,0 +1,17 @@
+.locked-card {
+  opacity: 0.9;
+  text-align: center;
+}
+
+.lock-icon-container {
+  height: 150px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(50, 50, 50, 0.1);
+}
+
+.lock-icon-container ion-icon {
+  font-size: 64px;
+  color: #555;
+}
