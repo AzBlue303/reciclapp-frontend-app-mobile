@@ -1,0 +1,28 @@
+/* tree-modal.component.scss */
+ion-card {
+  background-color: #f9f9f9;
+  margin: 10px;
+}
+
+ion-card img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+ion-button {
+  margin-top: 10px;
+}
+
+.locked-modal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin-top: 40px;
+
+  ion-icon {
+    margin-bottom: 16px;
+  }
+}
