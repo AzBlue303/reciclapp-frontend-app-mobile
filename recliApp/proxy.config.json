@@ -1,0 +1,8 @@
+{
+  "/api": {
+    "target": "https://api.trefle.io ",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  }
+}

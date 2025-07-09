@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ModalController } from '@ionic/angular';
 import { TreeModalComponent } from './components/tree-modal/tree-modal.component';
+import { TreesService, Tree } from '../services/trees.service'; 
 
 @Component({
   selector: 'app-tab2',
@@ -8,40 +9,38 @@ import { TreeModalComponent } from './components/tree-modal/tree-modal.component
   styleUrls: ['tab2.page.scss'],
   standalone: false
 })
-export class Tab2Page {
+
+export class Tab2Page implements OnInit {
   activeSegment: 'store' | 'collection' = 'store';
-
   coins = 1500;
+  trees: Tree[] = [];
+  loadingTrees = true; 
 
-  trees = [
-    {
-      id: 1,
-      name: 'Roble',
-      description: 'Árbol fuerte y longevo.',
-      location: 'Bosques templados',
-      price: '150',
-      image: 'assets/images/tree1.png',
-      unlocked: false
-    },
-    {
-      id: 2,
-      name: 'Pino',
-      description: 'Crecimiento rápido.',
-      location: 'Zonas frías',
-      price: '100',
-      image: 'assets/images/tree2.png',
-      unlocked: true
-    },
-    {
-      id: 3,
-      name: 'Olivo',
-      description: 'Resistente y antiguo.',
-      location: 'Mediterráneo',
-      price: '200',
-      image: 'assets/images/tree2.png',
-      unlocked: false
-    }
-  ];
+  constructor(
+    private modalController: ModalController,
+    private treesService: TreesService
+  ) {}
+
+  ngOnInit() {
+    this.loadTrees();
+  }
+
+  loadTrees() {
+    this.loadingTrees = true; // ← Inicia la carga
+
+    this.treesService.getTrees().subscribe({
+      next: (fetchedTrees) => {
+        this.trees = fetchedTrees;
+        console.log('Árboles cargados:', this.trees); // ← Imprimimos en consola
+        this.loadingTrees = false; // ← Finaliza la carga
+      },
+      error: (err) => {
+        console.error('Error al cargar árboles:', err);
+        this.loadingTrees = false;
+        alert('No se pudieron cargar los árboles. Verifica tu conexión.');
+      }
+    });
+  }
 
   get treesToBuy() {
     return this.trees.filter(tree => !tree.unlocked);
@@ -51,14 +50,22 @@ export class Tab2Page {
     return this.trees.filter(tree => tree.unlocked);
   }
 
-  constructor(private modalController: ModalController) {}
-
-  async openTreeModal(tree: any) {
+  async openTreeModal(tree: Tree) {
     const modal = await this.modalController.create({
       component: TreeModalComponent,
       componentProps: { tree }
     });
 
     await modal.present();
+  }
+
+  buyTree(tree: Tree) {
+    const price = parseInt(tree.price, 10);
+    if (this.coins >= price) {
+      this.coins -= price;
+      tree.unlocked = true;
+    } else {
+      alert('No tienes suficientes monedas');
+    }
   }
 }
