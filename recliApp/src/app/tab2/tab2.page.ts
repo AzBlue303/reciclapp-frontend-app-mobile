@@ -12,7 +12,7 @@ import { TreesService, Tree } from '../services/trees.service';
 
 export class Tab2Page implements OnInit {
   activeSegment: 'store' | 'collection' = 'store';
-  coins = 1500;
+  coins = 0;
   trees: Tree[] = [];
   loadingTrees = true; 
 
