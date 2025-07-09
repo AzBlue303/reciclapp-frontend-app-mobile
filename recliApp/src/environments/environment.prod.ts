@@ -1,3 +1,5 @@
 export const environment = {
-  production: true
+  production: true,
+  backendIp: '200.13.4.229',
+  backendPort: '3000'
 };

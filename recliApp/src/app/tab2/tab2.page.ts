@@ -9,7 +9,7 @@ import { TreeModalComponent } from './components/tree-modal/tree-modal.component
   standalone: false
 })
 export class Tab2Page {
-  activeSegment: 'store' | 'collection' = 'store'; // 👈 Para alternar vista
+  activeSegment: 'store' | 'collection' = 'store';
 
   coins = 1500;
 

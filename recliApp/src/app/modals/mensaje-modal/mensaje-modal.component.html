@@ -1,12 +1,39 @@
 <ion-header>
   <ion-toolbar>
-    <ion-title>Mensaje</ion-title>
-    <ion-buttons slot="end">
-      <ion-button (click)="cerrar()">Cerrar</ion-button>
-    </ion-buttons>
+    <ion-title>Validación completa</ion-title>
   </ion-toolbar>
 </ion-header>
-
-<ion-content class="ion-padding">
-  <p>¡Foto tomada con éxito!</p>
+<ion-content
+  class="ion-padding"
+  style="
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  "
+>
+  <div
+    style="
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    "
+  >
+    <ion-icon
+      name="thumbs-up"
+      style="
+        font-size: 64px;
+        color: #4caf50;
+        margin-bottom: 16px;
+        display: block;
+      "
+    ></ion-icon>
+    <p style="text-align: center; font-size: 1.2em">¡Foto tomada con éxito!</p>
+    <p style="text-align: center">Tienes 1.000 puntos de recompensa</p>
+    <ion-button expand="block" style="margin-top: 24px" (click)="cerrar()"
+      >Cerrar</ion-button
+    >
+  </div>
 </ion-content>
